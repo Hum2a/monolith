@@ -38,3 +38,95 @@ body {
 .block-fall-in {
   animation: block-fall 0.5s ease-out both;
 }
+
+/* 3D Block - extruded look with multiple faces */
+.block-3d {
+  --block-top: #3f3f46;
+  --block-front: #27272a;
+  --block-right: #18181b;
+  --depth: 16px;
+  position: relative;
+  width: 320px;
+  height: 72px;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-12deg);
+  perspective: 600px;
+}
+
+.block-3d__face {
+  position: absolute;
+  backface-visibility: hidden;
+  box-sizing: border-box;
+}
+
+.block-3d__face--front {
+  width: 320px;
+  height: 72px;
+  left: 0;
+  top: 0;
+  background: var(--block-front);
+  transform: translateZ(calc(var(--depth) / 2));
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.block-3d__face--top {
+  width: 320px;
+  height: var(--depth);
+  left: 0;
+  top: 0;
+  background: var(--block-top);
+  transform: rotateX(-90deg) translateZ(0);
+  transform-origin: top center;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.block-3d__face--right {
+  width: var(--depth);
+  height: 72px;
+  left: 304px;
+  top: 0;
+  background: var(--block-right);
+  transform: rotateY(90deg);
+  transform-origin: left center;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.block-3d__idx {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717a;
+  margin-bottom: 2px;
+}
+
+.block-3d__content {
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.block-3d__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.block-3d__actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.block-3d:hover .block-3d__actions {
+  opacity: 1;
+}

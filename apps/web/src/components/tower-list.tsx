@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getLatestBlocks, getBlocksBefore, type Block } from "@/lib/api";
-import { BlockCard } from "./block-card";
+import { TowerPhysics } from "./tower-physics";
 
 interface TowerListProps {
   sessionId: string | null;
@@ -19,7 +19,6 @@ export function TowerList({
   onJumpToLatestDone,
 }: TowerListProps) {
   const listRef = useRef<HTMLDivElement>(null);
-  const scrollTargetRef = useRef<HTMLDivElement | null>(null);
 
   const opts = { sessionId };
 
@@ -94,30 +93,18 @@ export function TowerList({
   );
 
   useEffect(() => {
-    if (scrollToIdx != null && scrollTargetRef.current) {
-      scrollTargetRef.current.scrollIntoView({ behavior: "smooth" });
+    if (scrollToIdx != null) {
       onJumpToLatestDone?.();
     }
   }, [scrollToIdx, onJumpToLatestDone]);
 
   return (
-    <div className="space-y-2">
-      {blocks.map((block, index) => (
-        <div
-          key={block.idx}
-          ref={scrollToIdx === block.idx ? (el) => (scrollTargetRef.current = el) : undefined}
-          className="block-fall-in"
-          style={{
-            animationDelay: `${Math.min(index * 45, 450)}ms`,
-          }}
-        >
-          <BlockCard
-            block={block}
-            onShare={handleShare}
-            onReport={handleReport}
-          />
-        </div>
-      ))}
+    <div className="space-y-4">
+      <TowerPhysics
+        blocks={blocks}
+        onShare={handleShare}
+        onReport={handleReport}
+      />
       <div ref={listRef} className="py-8">
         {isFetchingNextPage && (
           <p className="text-center text-sm text-zinc-500">Loading more…</p>

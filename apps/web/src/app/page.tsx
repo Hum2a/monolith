@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getStats, getLatestBlocks } from "@/lib/api";
@@ -50,6 +50,19 @@ export default function HomePage() {
     setScrollToIdx(stats.latestIdx);
   }, [stats.latestIdx]);
 
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const scrollToBase = () => {
+      el.scrollTop = el.scrollHeight - el.clientHeight;
+    };
+    scrollToBase();
+    const t = setTimeout(scrollToBase, 500);
+    return () => clearTimeout(t);
+  }, [initialBlocks.length, stats.totalBlocks]);
+
   const handleAddSuccess = useCallback(
     async (block: Block) => {
       await queryClient.invalidateQueries({ queryKey: ["blocks"] });
@@ -69,8 +82,12 @@ export default function HomePage() {
       />
 
       <main className="flex min-h-0 flex-1 flex-col">
-        <div className="flex-1 overflow-y-auto">
-          <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-end px-4 py-8">
+        <div
+          ref={scrollRef}
+          className="flex-1 overflow-y-auto overflow-x-hidden"
+          id="tower-scroll"
+        >
+          <div className="mx-auto flex min-h-full min-w-0 max-w-2xl flex-col px-4 py-8">
             <TowerList
               sessionId={sessionId}
               initialBlocks={initialBlocks}
