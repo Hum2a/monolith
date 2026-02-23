@@ -1,0 +1,239 @@
+# =============================================================================
+# DEPENDENCIES
+# =============================================================================
+node_modules/
+**/node_modules/
+.pnp
+.pnp.*
+.pnp.cjs
+.pnp.loader.mjs
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.yarn/cache
+.yarn/install-state.gz
+.yarn/unplugged
+.bun/
+jspm_packages/
+bower_components/
+vendor/
+
+# =============================================================================
+# ENVIRONMENT & SECRETS (never commit)
+# =============================================================================
+.env
+.env.*
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+.env.staging.local
+!.env.example
+!.env*.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+.secrets/
+
+# =============================================================================
+# BUILD & COMPILED OUTPUTS
+# =============================================================================
+dist/
+build/
+.next/
+out/
+.output/
+*.tsbuildinfo
+*.js.map
+*.mjs.map
+*.cjs.map
+*.d.ts.map
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.vercel/
+.wrangler/
+worker/
+workers/
+.edge/
+.astro/
+.nuxt/
+.nitro/
+.svelte-kit/
+.react-email/
+storybook-static/
+docs/build/
+*.min.js
+*.min.css
+*.bundle.js
+*.chunk.js
+
+# =============================================================================
+# CLOUDFLARE / WRANGLER
+# =============================================================================
+.wrangler/
+.dev.vars
+.dev.vars.*
+worker/
+workers/
+.mf/
+
+# =============================================================================
+# TESTING
+# =============================================================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+.vitest/
+playwright-report/
+playwright/.cache/
+test-results/
+e2e-results/
+__snapshots__/
+*.snap
+.cypress/
+cypress/videos/
+cypress/screenshots/
+
+# =============================================================================
+# LOGS & DEBUG
+# =============================================================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+pnpm-debug.log*
+*.log.*
+debug/
+.debug/
+
+# =============================================================================
+# OS FILES
+# =============================================================================
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# =============================================================================
+# IDE / EDITOR
+# =============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-*
+
+# =============================================================================
+# TEMPORARY & BACKUP FILES
+# =============================================================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+tmp/
+temp/
+.tmp/
+.temp/
+*.orig
+
+# =============================================================================
+# CACHE
+# =============================================================================
+.cache/
+.parcel-cache/
+.eslintcache
+.prettiercache
+.stylelintcache
+.rollup.cache/
+.vite/
+*.tsbuildinfo
+.npm/
+.yarn-integrity
+.babel-cache/
+.webpack/
+.rpt2_cache/
+.rts2_cache/
+.node_repl_history
+
+# =============================================================================
+# PACKAGE MANAGER LOCK / STATE (optional - uncomment if you want to ignore)
+# =============================================================================
+# package-lock.json
+# yarn.lock
+# bun.lockb
+
+# =============================================================================
+# DATABASE / ORM
+# =============================================================================
+*.db
+*.sqlite
+*.sqlite3
+.prisma/
+drizzle/*.db
+
+# =============================================================================
+# DEPLOYMENT / HOSTING
+# =============================================================================
+.vercel
+.netlify
+.firebase/
+.firebaserc
+amplify/
+.aws-sam/
+
+# =============================================================================
+# MONOREPO / TOOLING
+# =============================================================================
+.turbo
+.nx/
+lerna-debug.log*
+
+# =============================================================================
+# MISC
+# =============================================================================
+.sentryclirc
+.sentry/
+*.pid
+*.seed
+*.pid.lock
+.grunt
+.lock-wscript
+lib-cov/
+*.tgz
+.npm
+.yarn-integrity
