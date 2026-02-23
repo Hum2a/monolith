@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getStats, getLatestBlocks } from "@/lib/api";
 import { useSessionId } from "@/lib/session";
 import { TowerHeader } from "@/components/tower-header";
@@ -12,6 +12,7 @@ import type { Block } from "@/lib/api";
 
 export default function HomePage() {
   const sessionId = useSessionId();
+  const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const [showAddModal, setShowAddModal] = useState(false);
   const [scrollToIdx, setScrollToIdx] = useState<number | null>(null);
@@ -49,9 +50,14 @@ export default function HomePage() {
     setScrollToIdx(stats.latestIdx);
   }, [stats.latestIdx]);
 
-  const handleAddSuccess = useCallback((block: Block) => {
-    setScrollToIdx(block.idx);
-  }, []);
+  const handleAddSuccess = useCallback(
+    async (block: Block) => {
+      await queryClient.invalidateQueries({ queryKey: ["blocks"] });
+      await queryClient.invalidateQueries({ queryKey: ["stats"] });
+      setScrollToIdx(block.idx);
+    },
+    [queryClient]
+  );
 
   return (
     <div className="min-h-screen bg-zinc-950">
