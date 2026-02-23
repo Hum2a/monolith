@@ -28,13 +28,33 @@ async function fetchApi<T>(
   headers.set("Content-Type", "application/json");
   if (sessionId) headers.set("X-Session-ID", sessionId);
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...restOptions,
-    credentials: "include",
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...restOptions,
+      credentials: "include",
+      headers,
+    });
+  } catch (err) {
+    const message =
+      err instanceof TypeError && err.message === "Failed to fetch"
+        ? `Cannot reach API at ${API_BASE}. Is the API server running? (Run: npx pnpm dev:api)`
+        : err instanceof Error
+          ? err.message
+          : "Network error";
+    return { ok: false, code: "INTERNAL", message } as ApiError;
+  }
 
-  const data = (await res.json()) as T | ApiError;
+  let data: T | ApiError;
+  try {
+    data = (await res.json()) as T | ApiError;
+  } catch {
+    return {
+      ok: false,
+      code: "INTERNAL",
+      message: `Invalid response from API (status ${res.status})`,
+    } as ApiError;
+  }
   if (!res.ok && "ok" in data && data.ok === false) {
     return data as ApiError;
   }
