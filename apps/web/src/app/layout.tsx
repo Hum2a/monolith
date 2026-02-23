@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Global Stack — Infinite Community Tower",
-  description: "Add your block to the global tower. One block per person, forever.",
+  title: "Monolith — Infinite Community Tower",
+  description: "Add your block to the tower. One block per person, forever.",
 };
 
 export default function RootLayout({

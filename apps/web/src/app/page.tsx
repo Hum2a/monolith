@@ -60,7 +60,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="flex min-h-screen flex-col bg-zinc-950">
       <TowerHeader
         latestIdx={stats.latestIdx}
         totalBlocks={stats.totalBlocks}
@@ -68,12 +68,20 @@ export default function HomePage() {
         onAddBlock={() => setShowAddModal(true)}
       />
 
-      <main className="mx-auto max-w-2xl px-4 py-8">
-        <TowerList
-          sessionId={sessionId}
-          initialBlocks={initialBlocks}
-          scrollToIdx={scrollToIdx}
-          onJumpToLatestDone={() => setScrollToIdx(null)}
+      <main className="flex min-h-0 flex-1 flex-col">
+        <div className="flex-1 overflow-y-auto">
+          <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-end px-4 py-8">
+            <TowerList
+              sessionId={sessionId}
+              initialBlocks={initialBlocks}
+              scrollToIdx={scrollToIdx}
+              onJumpToLatestDone={() => setScrollToIdx(null)}
+            />
+          </div>
+        </div>
+        <div
+          className="h-2 shrink-0 bg-gradient-to-t from-zinc-900 to-zinc-950"
+          aria-hidden
         />
       </main>
 

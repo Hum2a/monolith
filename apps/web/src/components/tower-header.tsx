@@ -31,7 +31,7 @@ export function TowerHeader({
       <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-4 px-4 py-4">
         <div className="flex items-center gap-4">
           <h1 className="text-xl font-bold tracking-tight text-zinc-100">
-            Global Stack
+            Monolith
           </h1>
           <span className="text-sm text-zinc-500">
             #{latestIdx} · {totalBlocks.toLocaleString()} blocks

@@ -1,6 +1,6 @@
-# Cursor Rules for Global Stack
+# Cursor Rules for Monolith
 
-This directory contains binding engineering rules for the Global Stack project. **All changes must respect these rules.**
+This directory contains binding engineering rules for the Monolith project. **All changes must respect these rules.**
 
 ## Rule Files
 

@@ -1,4 +1,4 @@
-# Global Stack — Infinite Community Tower
+# Monolith — Infinite Community Tower
 
 A gimmicky, revisit-worthy website where everyone adds **one block** to a single infinite tower. Blocks are persistent and globally visible.
 

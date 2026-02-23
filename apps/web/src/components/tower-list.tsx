@@ -102,10 +102,14 @@ export function TowerList({
 
   return (
     <div className="space-y-2">
-      {blocks.map((block) => (
+      {blocks.map((block, index) => (
         <div
           key={block.idx}
           ref={scrollToIdx === block.idx ? (el) => (scrollTargetRef.current = el) : undefined}
+          className="block-fall-in"
+          style={{
+            animationDelay: `${Math.min(index * 45, 450)}ms`,
+          }}
         >
           <BlockCard
             block={block}

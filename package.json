@@ -1,5 +1,5 @@
 {
-  "name": "global-stack",
+  "name": "monolith",
   "version": "0.1.0",
   "private": true,
   "scripts": {
