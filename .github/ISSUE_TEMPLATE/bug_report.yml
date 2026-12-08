@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Monolith is broken or behaves differently from the docs
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Leave out connection strings, salts, session cookies, and IP addresses.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web app
+        - API
+        - Database or migrations
+        - Local setup
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+      placeholder: I added a block, the modal said it succeeded, and the tower did not show it.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `pnpm dev`
+        2. Open http://localhost:3000
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Versions and where it ran. No secrets.
+      placeholder: |
+        - Node / pnpm:
+        - Browser (if the web app):
+        - Local `wrangler dev`, or a deployed Worker:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Redact DATABASE_URL, IP_SALT, and cookies before pasting.
+      render: markdown
