@@ -85,6 +85,7 @@ docs/build/
 .wrangler/
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 worker/
 workers/
 .mf/

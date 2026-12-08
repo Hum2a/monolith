@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a change to the tower, the API, or the way the project is run
+title: "feat: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Monolith is one shared, append-only tower. A useful request says who it is for and how it fits that idea.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web app
+        - API
+        - Moderation or abuse limits
+        - Developer experience
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is awkward or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? Mention if block text, colours, the cooldown, or the public API would change.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered.

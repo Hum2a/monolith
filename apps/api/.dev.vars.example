@@ -1,0 +1,6 @@
+# Copy to apps/api/.dev.vars (gitignored). Wrangler loads .dev.vars during `pnpm dev:api`.
+# Use placeholders here. Never commit a real connection string or salt.
+
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+IP_SALT=replace-with-a-long-random-string
+WEB_ORIGIN=http://localhost:3000
